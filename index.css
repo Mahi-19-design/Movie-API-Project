@@ -1,0 +1,372 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #0a0a0a 0%, #141726 100%);
+    font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    color: #ffffff;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+/* Navigation Styles */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    background: rgba(10, 15, 30, 0.9);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(64, 156, 255, 0.2);
+    box-shadow: 0 4px 20px rgba(0, 20, 60, 0.3);
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.head {
+    font-size: 28px;
+    font-weight: 800;
+    background: linear-gradient(45deg, #00b4ff, #4ad7ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 2px 10px rgba(0, 180, 255, 0.3);
+    letter-spacing: 0.5px;
+}
+
+.head i {
+    margin-right: 10px;
+}
+
+/* Form Elements */
+.text, .movies {
+    padding: 14px 20px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(64, 156, 255, 0.3);
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    width: 300px;
+    transition: all 0.3s ease;
+}
+
+.text:focus, .movies:focus {
+    outline: none;
+    border-color: #00b4ff;
+    box-shadow: 0 0 0 3px rgba(0, 180, 255, 0.2);
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.text::placeholder, .movies::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Buttons */
+.btn, .show , .popular {
+    padding: 14px 28px;
+    background: linear-gradient(135deg, #00b4ff 0%, #4ad7ff 100%);
+    color: #0a0a0a;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    letter-spacing: 0.5px;
+}
+
+.btn:hover, .show:hover {
+    background: linear-gradient(135deg, #4ad7ff 0%, #00b4ff 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 180, 255, 0.4);
+}
+
+.btn i, .show i {
+    font-size: 18px;
+}
+
+/* Main Content Styles */
+body > h1 {
+    text-align: center;
+    margin: 120px 0 50px;
+    font-size: 48px;
+    font-weight: 800;
+    background: linear-gradient(45deg, #ffffff, #00b4ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 4px 15px rgba(0, 180, 255, 0.2);
+}
+
+/* Hero Section */
+.hero {
+    height: 80vh;
+    background: linear-gradient(rgba(10, 15, 30, 0.8), rgba(10, 15, 30, 0.9)), 
+                url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1925&q=80');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+    margin-bottom: 60px;
+    border-bottom: 1px solid rgba(64, 156, 255, 0.2);
+}
+
+.hero h1 {
+    font-size: 64px;
+    margin-bottom: 20px;
+    background: linear-gradient(45deg, #ffffff, #00b4ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 800;
+}
+
+.hero p {
+    font-size: 24px;
+    max-width: 600px;
+    color: #b3e0ff;
+    opacity: 0.9;
+}
+
+/* Search Section */
+.search {
+    text-align: center;
+    margin: 140px 0 60px;
+    padding: 40px;
+    background: rgba(10, 15, 30, 0.6);
+    border-radius: 20px;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+    border: 1px solid rgba(64, 156, 255, 0.2);
+    backdrop-filter: blur(10px);
+    display: flex;
+    gap:20px
+}
+
+.search h1 {
+    font-size: 46px;
+    /* margin-bottom: 10px; */
+    background: linear-gradient(45deg, #ffffff, #00b4ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.search label {
+    font-size: 18px;
+    margin-right: 15px;
+    color: #4ad7ff;
+    font-weight: 600;
+}
+
+.search .movies {
+    width: 450px;
+}
+
+/* Movie Cards Container */
+.card, .card1 {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 35px;
+    padding: 20px 60px;
+    margin: 40px 0;
+}
+
+/* Individual Movie Card */
+.card div, .card1 div {
+    background: linear-gradient(145deg, rgba(20, 25, 40, 0.9), rgba(10, 15, 30, 0.9));
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    position: relative;
+    border: 1px solid rgba(64, 156, 255, 0.15);
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+}
+
+.card div:hover, .card1 div:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 180, 255, 0.15),
+                0 0 0 1px rgba(64, 156, 255, 0.3);
+    background: linear-gradient(145deg, rgba(25, 30, 50, 0.95), rgba(15, 20, 40, 0.95));
+}
+
+.card img, .card1 img {
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+    border-bottom: 2px solid #00b4ff;
+    transition: transform 0.3s ease;
+}
+
+.card div:hover img, .card1 div:hover img {
+    transform: scale(1.05);
+}
+
+/* Movie Info Styles */
+.card div > p, .card1 div > p {
+    padding: 15px;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #e6f2ff;
+}
+
+.card p strong, .card1 p strong {
+    color: #00b4ff;
+    margin-right: 8px;
+    font-weight: 600;
+}
+
+/* Movie Title */
+.card div > p:first-of-type,
+.card1 div > p:first-of-type {
+    font-size: 20px;
+    font-weight: 700;
+    color: white;
+    padding-top: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(64, 156, 255, 0.2);
+}
+
+/* Rating/Additional Info */
+.card div > p:last-of-type,
+.card1 div > p:last-of-type {
+    background: rgba(0, 180, 255, 0.1);
+    margin: 10px;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 14px;
+    border-left: 3px solid #00b4ff;
+}
+
+/* Badge for Popularity/Rank */
+.card div > p:last-of-type::before,
+.card1 div > p:last-of-type::before {
+    content: "★";
+    color: #ffd700;
+    margin-right: 5px;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .card, .card1 {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 25px;
+        padding: 20px 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav {
+        padding: 15px 20px;
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .nav-right {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .text, .movies {
+        width: 100%;
+        margin: 5px 0;
+    }
+    
+    .search {
+        margin: 120px 20px 40px;
+        padding: 30px 20px;
+    }
+    
+    .search h1 {
+        font-size: 32px;
+    }
+    
+    .search .movies {
+        width: 100%;
+    }
+    
+    .hero h1 {
+        font-size: 42px;
+    }
+    
+    .hero p {
+        font-size: 18px;
+        padding: 0 20px;
+    }
+    
+    .card, .card1 {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        padding: 20px;
+        gap: 20px;
+    }
+    
+    body > h1 {
+        font-size: 36px;
+        margin: 100px 20px 30px;
+    }
+}
+
+/* Loading Animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card div, .card1 div {
+    animation: fadeInUp 0.6s ease-out;
+    animation-fill-mode: both;
+}
+
+/* Staggered animation delay */
+.card div:nth-child(2), .card1 div:nth-child(2) { animation-delay: 0.1s; }
+.card div:nth-child(3), .card1 div:nth-child(3) { animation-delay: 0.2s; }
+.card div:nth-child(4), .card1 div:nth-child(4) { animation-delay: 0.3s; }
+.card div:nth-child(5), .card1 div:nth-child(5) { animation-delay: 0.4s; }
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(10, 15, 30, 0.8);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #00b4ff, #4ad7ff);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #4ad7ff, #00b4ff);
+}
